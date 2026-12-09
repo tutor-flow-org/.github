@@ -1,0 +1,66 @@
+name: Integration
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: tutor-flow-org/backend
+          path: backend
+          ref: ${{ github.repository == 'tutor-flow-org/backend' && github.sha || 'main' }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: tutor-flow-org/frontend
+          path: frontend
+          ref: ${{ github.repository == 'tutor-flow-org/frontend' && github.sha || 'main' }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: tutor-flow-org/docs
+          path: docs
+          ref: ${{ github.repository == 'tutor-flow-org/docs' && github.sha || 'main' }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: tutor-flow-org/ops
+          path: ops
+          ref: ${{ github.repository == 'tutor-flow-org/ops' && github.sha || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: backend/.python-version
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: '0.12.7'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24.20.0'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            ops/tests/e2e/package-lock.json
+      - run: |
+          for repo in backend frontend docs ops; do git -C "$repo" rev-parse HEAD; done
+          uv sync --project backend --locked
+          npm --prefix frontend ci
+          npm --prefix ops/tests/e2e ci
+          npm --prefix ops/tests/e2e exec -- playwright install --with-deps chromium
+          cd ops
+          scripts/check.sh
+      - name: Upload diagnostics
+        if: failure() || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: integration-diagnostics
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            ops/.artifacts/logs/*.log
+            ops/tests/e2e/playwright-report/
+            ops/tests/e2e/test-results/

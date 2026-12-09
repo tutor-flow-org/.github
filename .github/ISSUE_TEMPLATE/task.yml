@@ -1,23 +1,41 @@
 name: Техническая задача
-description: Законченное изменение инфраструктуры, кода или процесса
+description: Описать самостоятельную техническую работу.
 type: Task
 body:
-  - type: textarea
-    id: outcome
+  - type: markdown
     attributes:
-      label: Результат
-      description: Что изменится и для кого?
-    validations:
-      required: true
+      value: Сначала проверьте существующие задачи. Не публикуйте персональные данные, секреты и закрытые сведения.
   - type: textarea
-    id: acceptance
+    id: goal
     attributes:
-      label: Критерии приёмки
-      description: Как проверить законченный результат?
+      label: Цель
+      description: Зачем нужна работа и какой результат ожидается?
     validations:
       required: true
   - type: textarea
     id: scope
     attributes:
-      label: Границы
-      description: Какие ограничения важны для этой задачи?
+      label: Область изменений
+      description: Что необходимо изменить и какие ограничения сохранить?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии готовности
+      description: По каким проверяемым признакам работа завершена?
+      placeholder: |
+        - [ ] Проверяемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Требования (BR/UC)
+      description: ID затронутых бизнес-правил и сценариев, если применимо. Ссылки только при допустимой видимости.
+      placeholder: BR-NNN, UC-NNN
+  - type: textarea
+    id: context
+    attributes:
+      label: Дополнительный контекст
+      description: Известные риски, открытые вопросы и доступные ссылки.

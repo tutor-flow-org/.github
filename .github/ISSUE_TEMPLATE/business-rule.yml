@@ -1,0 +1,29 @@
+name: Бизнес-правило
+description: Реализация согласованного бизнес-правила (BR) в рамках сценария.
+title: "[BR-NNN] "
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: Замените NNN реальным ID согласованного правила. Родительский UC укажите через Sub-issues, блокировки — через Relationships. Не раскрывайте закрытые требования.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Результат
+      description: Какое поведение должно быть обеспечено?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+      description: Проверяемые результаты, применимые отказы и пограничные случаи.
+      placeholder: |
+        - [ ] Проверяемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Границы
+      description: Существенные ограничения и то, что не входит в задачу.

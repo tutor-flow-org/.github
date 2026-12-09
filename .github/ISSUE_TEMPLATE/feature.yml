@@ -1,0 +1,36 @@
+name: Пользовательский сценарий
+description: Законченный пользовательский результат (UC) или предложение новой возможности.
+title: "[UC-NNN] "
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: Для согласованного UC замените NNN реальным ID. Для предложения без согласованного UC уберите префикс. Задачи реализации BR связывайте через Sub-issues, блокировки — через Relationships. Не публикуйте закрытые сведения.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Цель
+      description: Какую проблему пользователя решаем?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Ожидаемое поведение
+      description: Основной сценарий, ограничения и существенные альтернативы.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+      description: Как проверить, что задача решена?
+      placeholder: |
+        - [ ] Проверяемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Границы и дополнительный контекст
+      description: Что не входит в задачу, открытые вопросы и доступные ссылки.
